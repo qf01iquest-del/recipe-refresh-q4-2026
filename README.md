@@ -2,7 +2,7 @@
 
 Quarterly content-refresh pack generated 2026-12-17 from the BigQuery `recipe_refresh`
 dataset (project `mcp2026-491210`), the HowToCook internal recipe database, and the
-two templates in this folder.
+two deliverable templates. Refresh window starts Monday 2026-12-21.
 
 ## Selection criteria
 
@@ -20,13 +20,37 @@ A recipe is flagged for refresh when it meets **all** of the following:
 
 ## Deliverables
 
-- `refresh_deck.pptx` — title slide plus one bullet per flagged recipe (views, rating,
-  publish date, last editorial review) on the candidates slide.
-- `refresh_brief.docx` — candidate table: Recipe / Category / Action, one row per
-  flagged recipe, `RefreshAction` style (bold 11 pt), Action centred.
-- `candidates.csv` / `candidates.json` — full candidate list with performance and
-  editorial context from the performance, weekly-traffic and editorial-context tables.
-- `refresh_flagging.sql` — the BigQuery query that reproduces the flag set.
+- `refresh_deck.pptx` — built from `refresh_deck_template.pptx`; title slide plus one
+  bullet per flagged recipe (`HowToCook title — category (views/mo, rating)`) on the
+  candidates slide, replacing the template instruction text.
+- `refresh_brief.docx` — built from `refresh_brief_template.docx`; the 25 candidates in
+  a Recipe / Category / Action `Table Grid` table, one row each, with a custom
+  `RefreshAction` paragraph style (bold, 11 pt) and the Action column centred on
+  "Refresh".
+- `candidates.json` / `candidates.csv` (and `data/flagged_recipes.csv`) — the candidate
+  list with performance, weekly-traffic and editorial context, joined to HowToCook
+  titles/categories.
+- `refresh_flagging_query.sql` (alias `refresh_flagging.sql`) — the BigQuery query that
+  reproduces the flag set, with a weekly-traffic sanity check on the view averages.
+
+## Data snapshot (`data/`)
+
+Raw exports of every table used, so the pack is reproducible offline:
+
+- `recipe_performance.csv` — performance snapshot (`recipe_id`, status, publish_date,
+  monthly_views, avg_rating, price_tier, region).
+- `lc_recipe_editorial_context.csv` — editorial context (summary, risk notes, last
+  review, reviewer).
+- `lc_recipe_traffic_weekly.csv` — weekly traffic sessions used to verify monthly views.
+- `flagged_recipes.json` / `flagged_recipes.csv` — the 25 raw flagged rows before the
+  HowToCook join.
+
+## Build
+
+- `scripts/build_data.py` — exports the BigQuery tables to `data/`.
+- `scripts/build_docs.py` — generates the deck and brief from the templates and data.
+- `build_assets.py` — canonical generator used for the final deliverables in this repo
+  (reads `refresh_candidates.json`, writes `refresh_deck.pptx` + `refresh_brief.docx`).
 
 ## Refresh candidates (25)
 
@@ -57,3 +81,6 @@ A recipe is flagged for refresh when it meets **all** of the following:
 | 肉蛋盖饭的做法 | Staple | 346 | 3.7 | 2023-11-07 | 2024-11-02 | editor-04 |
 | 凉拌油麦菜的做法 | Vegetable | 312 | 2.3 | 2023-08-25 | 2024-09-29 | editor-02 |
 | 莴笋叶煎饼的做法 | Vegetable | 176 | 3.1 | 2022-11-02 | 2024-05-16 | editor-08 |
+
+Category mix: 12 meat dishes, 3 staples, 3 aquatic, 2 drinks, 2 vegetables, one each
+breakfast, soup and semi-finished. Average monthly views 228; average rating 3.02.
