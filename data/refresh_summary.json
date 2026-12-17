@@ -1,0 +1,26 @@
+{
+  "generated": "2026-12-17 21:56:32.536733",
+  "dataset": "mcp2026-491210.recipe_refresh",
+  "criteria": {
+    "status": "live",
+    "publish_date_before": "2025-01-01",
+    "monthly_views_below": 500,
+    "avg_rating_below": 4.0
+  },
+  "total_live_recipes": 100,
+  "total_rows_performance": 125,
+  "flagged_count": 25,
+  "by_category": {
+    "水产": 3,
+    "早餐": 1,
+    "饮品": 2,
+    "荤菜": 12,
+    "半成品加工": 1,
+    "汤": 1,
+    "主食": 3,
+    "素菜": 2
+  },
+  "avg_views_flagged": 228.0,
+  "avg_rating_flagged": 3.02,
+  "total_monthly_views_flagged": 5700
+}
